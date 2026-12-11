@@ -706,13 +706,57 @@
     }
 
     /* Funções do Modal de Download e Rastreamento de Lead */
-    function abrirModalEntregaGratis() {
-      const modal = document.getElementById("modal-entrega-gratis");
-      if (modal) modal.classList.remove("hidden");
+function abrirModalEntregaGratis() {
+  const modal = document.getElementById("modal-entrega-gratis");
+  // Sempre começa pela etapa de cadastro
+  document.getElementById("etapa-cadastro").classList.remove("hidden");
+  document.getElementById("etapa-entrega").classList.add("hidden");
+  if (modal) modal.classList.remove("hidden");
+  // O evento Lead agora dispara só depois do cadastro enviado
+}
 
-      // Dispara evento Lead apenas sob consentimento LGPD
-      dispararLeadPixel();
-    }
+async function enviarCadastro(ev) {
+  ev.preventDefault();
+  const f = ev.target;
+  const erro = document.getElementById("cadastro-erro");
+  const btn = document.getElementById("btn-cadastro");
+  erro.classList.add("hidden");
+
+  if (f.empresa.value) return; // robô
+
+  const nome = f.nome.value.trim();
+  const whatsapp = f.whatsapp.value.trim();
+  const digitos = whatsapp.replace(/\D/g, "");
+  const email = f.email.value.trim();
+
+  const mostrarErro = (msg) => { erro.textContent = msg; erro.classList.remove("hidden"); };
+
+  if (nome.length < 2) return mostrarErro("Informe seu nome.");
+  if (digitos.length < 10 || digitos.length > 13) return mostrarErro("Informe um WhatsApp válido, com DDD.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mostrarErro("Informe um e-mail válido.");
+  if (!f.consent.checked) return mostrarErro("Marque a caixa de consentimento para continuar.");
+  if (!CONFIG.urlCadastro) return mostrarErro("Cadastro em configuração. Tente novamente em instantes.");
+
+  btn.disabled = true;
+  btn.textContent = "Enviando...";
+  try {
+    await fetch(CONFIG.urlCadastro, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ nome, whatsapp, email, consentimento: "Sim" })
+    });
+    document.getElementById("etapa-cadastro").classList.add("hidden");
+    document.getElementById("etapa-entrega").classList.remove("hidden");
+    f.reset();
+    dispararLeadPixel();
+  } catch (e) {
+    mostrarErro("Não foi possível enviar agora. Verifique sua conexão e tente de novo.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "QUERO RECEBER O PDF";
+  }
+}
 
     function fecharModalEntregaGratis() {
       const modal = document.getElementById("modal-entrega-gratis");
