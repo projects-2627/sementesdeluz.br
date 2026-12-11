@@ -290,26 +290,80 @@
   <!-- =========================================================================
        MODAL DE ENTREGA IMEDIATA & OFERTA PÓS-DOWNLOAD (FUNIL DA OPÇÃO B)
        ========================================================================= -->
-  <div id="modal-entrega-gratis" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
-    <div class="w-full max-w-sm rounded-[28px] p-6 shadow-2xl max-h-[92vh] overflow-y-auto" style="background:#FFFDFB">
-      
-      <!-- Cabeçalho de Sucesso -->
-      <div class="text-center mb-4">
-        <div class="w-12 h-12 rounded-full text-2xl flex items-center justify-center mx-auto mb-2" style="background:#FDE7CC">
-          🎉
-        </div>
-        <h3 class="titulo text-[22px] font-bold leading-tight">
-          "A Ovelhinha Aprende a Orar" está pronta!
-        </h3>
-        <p class="text-xs text-slate-500 mt-1">
-          O livrinho bíblico ilustrado para colorir já foi liberado para download imediato, sem cadastro.
-        </p>
+<div id="modal-entrega-gratis" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden">
+  <div class="w-full max-w-sm rounded-[28px] p-6 shadow-2xl max-h-[92vh] overflow-y-auto" style="background:#FFFDFB">
 
-        <!-- Botão direto de download do PDF -->
-        <a href="#" id="link-download-direto-modal" target="_blank" class="mt-3 inline-flex items-center justify-center gap-2 btn-marinho text-sm py-3.5 px-4 shadow-xs w-full">
+    <!-- ETAPA 1: CADASTRO -->
+    <div id="etapa-cadastro">
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-full text-2xl flex items-center justify-center mx-auto mb-2" style="background:#FDE7CC">📖</div>
+        <h3 class="titulo text-[22px] font-bold leading-tight">Receba "A Ovelhinha Aprende a Orar"</h3>
+        <p class="text-xs text-slate-500 mt-1">Preencha os dados abaixo e libere o livrinho ilustrado para colorir.</p>
+      </div>
+
+      <form id="form-cadastro" onsubmit="enviarCadastro(event)" novalidate>
+        <label class="block text-xs font-bold mb-1" style="color:#0a1640" for="cad-nome">Nome</label>
+        <input id="cad-nome" name="nome" type="text" autocomplete="name" maxlength="80" class="w-full mb-3 px-4 py-3 rounded-2xl text-sm bg-white" style="border:2px solid #E4DBCF;color:#0a1640">
+
+        <label class="block text-xs font-bold mb-1" style="color:#0a1640" for="cad-whatsapp">WhatsApp/Celular (com DDD)</label>
+        <input id="cad-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(12) 90000-0000" class="w-full mb-3 px-4 py-3 rounded-2xl text-sm bg-white" style="border:2px solid #E4DBCF;color:#0a1640">
+
+        <label class="block text-xs font-bold mb-1" style="color:#0a1640" for="cad-email">E-mail</label>
+        <input id="cad-email" name="email" type="email" autocomplete="email" maxlength="120" class="w-full mb-3 px-4 py-3 rounded-2xl text-sm bg-white" style="border:2px solid #E4DBCF;color:#0a1640">
+
+        <!-- Campo anti-robô: deve ficar invisível -->
+        <input name="empresa" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+
+        <label class="flex items-start gap-2 text-[11px] text-slate-600 leading-snug mb-3 cursor-pointer">
+          <input id="cad-consent" name="consent" type="checkbox" class="mt-0.5">
+          <span>Concordo em receber o material e comunicações do Sementes de Luz por WhatsApp e e-mail, e com o tratamento dos meus dados conforme a <a href="#" onclick="abrirModalLegal('privacidade');return false;" class="underline" style="color:#0a1640">Política de Privacidade</a>. Posso retirar o consentimento quando quiser.</span>
+        </label>
+
+        <p id="cadastro-erro" class="hidden text-xs font-bold text-red-600 mb-3"></p>
+
+        <button id="btn-cadastro" type="submit" class="w-full btn-marinho text-sm py-3.5 px-4 cursor-pointer">QUERO RECEBER O PDF</button>
+      </form>
+    </div>
+
+    <!-- ETAPA 2: ENTREGA (só aparece depois do cadastro) -->
+    <div id="etapa-entrega" class="hidden">
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-full text-2xl flex items-center justify-center mx-auto mb-2" style="background:#FDE7CC">🎉</div>
+        <h3 class="titulo text-[22px] font-bold leading-tight">Seu material está liberado!</h3>
+        <p class="text-xs text-slate-500 mt-1">Obrigada pelo cadastro. Clique abaixo para abrir o PDF.</p>
+
+        <a href="#" id="link-download-direto-modal" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center gap-2 btn-marinho text-sm py-3.5 px-4 shadow-xs w-full">
           <span>📥</span> CLIQUE AQUI PARA ABRIR O PDF
         </a>
+        <a href="#" id="link-grupo-whats-modal" target="_blank" rel="noopener" class="mt-2 inline-flex items-center justify-center gap-2 text-sm py-3 px-4 w-full rounded-full font-bold" style="border:2px solid #ed9c1f;color:#0a1640">
+          Entrar no grupo do WhatsApp
+        </a>
       </div>
+
+      <div class="p-5 rounded-3xl mb-5" style="background:#FDF1E1">
+        <div class="flex items-center gap-1.5 mb-1.5">
+          <span class="eyebrow">⭐ OPORTUNIDADE DE ACERVO COMPLETO</span>
+        </div>
+        <h4 class="titulo text-lg font-bold leading-snug">Leve o Kit Completo com histórias, atividades, jogos e muito mais por apenas R$ 17,90!</h4>
+        <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">Histórias, personagens, atividades, jogos, colorir e desenhar prontos para usar em casa ou no cultinho, sem horas de preparo. + 4 bônus.</p>
+        <div class="my-3 flex items-baseline justify-between bg-white p-3 rounded-2xl">
+          <span class="text-xs font-bold text-slate-500">Valor do Kit:</span>
+          <div class="text-right">
+            <span class="titulo text-2xl font-extrabold">R$ 17,90</span>
+            <span class="text-[9px] text-slate-400 block">ou em até 12x sem juros</span>
+          </div>
+        </div>
+        <a href="https://pay.kiwify.com.br/qiHjbp9" id="link-oferta-tripwire-modal" class="btn-checkout btn-laranja w-full text-sm py-3 px-3 text-center shadow-xs flex items-center justify-center gap-1">
+          <span>SIM, QUERO O KIT COMPLETO</span><span>➔</span>
+        </a>
+      </div>
+    </div>
+
+    <button onclick="fecharModalEntregaGratis()" class="w-full inline-flex items-center justify-center gap-1.5 text-sm text-slate-700 bg-white hover:bg-slate-50 border-2 border-[#E4DBCF] py-3 px-3 rounded-full font-bold cursor-pointer active:scale-[0.98] transition-all">
+      Continuar navegando na página <span aria-hidden="true">↓</span>
+    </button>
+  </div>
+</div>>
 
       <!-- OFERTA DE TRANSIÇÃO (TRIPWIRE) R$ 17,90 -->
       <div class="p-5 rounded-3xl mb-5" style="background:#FDF1E1">
@@ -461,6 +515,7 @@
 
       /* 2. Link do PDF Gratuito da Ovelhinha (Google Drive com link público ou hospedagem própria) */
       linkMaterialGratis: "https://drive.google.com/file/d/1bj3WojgqyiJGVUJhhYCI6S6V4SBpNCCR/view?usp=drive_link",
+      urlCadastro: "", // COLE AQUI a URL do Apps Script que termina em /exec
 
       /* 3. Links de Checkout da Kiwify (Copie os links diretos do seu painel da Kiwify) */
       linkKitProfessoras: "https://pay.kiwify.com.br/qiHjbp9", // R$ 17,90
